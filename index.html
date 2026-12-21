@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Расписание</title>
+<style>
+  :root {
+    --bg: #000000;
+    --fg: #ffffff;
+    --muted: #b3b3b3;
+    --red: #ff2a3c;
+    --green: #00e676;
+    --radius: 26px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--fg);
+    overflow: hidden;
+  }
+  .card {
+    width: 100%;
+    height: 100%;
+    background: var(--bg);
+    border-radius: var(--radius);
+    padding: 18px 22px;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 16px;
+    align-items: stretch;
+  }
+  .left {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 0;
+  }
+  .top-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .led {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    flex: 0 0 auto;
+    background: var(--green);
+    box-shadow: 0 0 12px var(--green);
+  }
+  .led.lesson {
+    background: var(--red);
+    box-shadow: 0 0 14px var(--red);
+  }
+  .current-title {
+    font-size: clamp(24px, 5vw, 38px);
+    font-weight: 800;
+    line-height: 1.05;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sub {
+    margin-top: 6px;
+    font-size: clamp(13px, 2.6vw, 18px);
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .next-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: clamp(15px, 3vw, 22px);
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .next-label {
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #000000;
+    font-size: 12px;
+    font-weight: 900;
+  }
+  .right {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    padding-left: 8px;
+  }
+  .item {
+    font-size: clamp(15px, 3.1vw, 24px);
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .item.active {
+    color: var(--red);
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="left">
+      <div>
+        <div class="top-row">
+          <span id="led" class="led"></span>
+          <div id="currentTitle" class="current-title">Перемена</div>
+        </div>
+        <div id="metaLine" class="sub">Понедельник, начало в 08:30</div>
+      </div>
+      <div class="next-row">
+        <span class="next-label">Далее:</span>
+        <span class="badge">A</span>
+        <span id="nextLesson">—</span>
+      </div>
+    </div>
